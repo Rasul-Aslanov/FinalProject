@@ -12,6 +12,7 @@ import Admin from "./admin"
 import Basket from "./basket"
 import Favorites from "./favorites"
 import MainLayout from "./layouts/mainlayouts";
+import NotFound from "./notfound"
 import { AppProvider, AppContext } from './context/AppContext'
 
 function HomeRoute() {
@@ -24,6 +25,17 @@ function ProtectedRoute({ children }) {
   return user ? children : <Navigate to="/login" replace />;
 }
 
+function AdminRoute({ children }) {
+  const { user } = useContext(AppContext);
+  if (!user) {
+    return <Navigate to="/login" replace />;
+  }
+  if (user.role !== "admin") {
+    return <Navigate to="/" replace />;
+  }
+  return children;
+}
+
 function App() {
   return (
     <AppProvider>
@@ -33,7 +45,14 @@ function App() {
             <Route path='/' element={<HomeRoute />} />
             <Route path='/login' element={<Login />} />
             <Route path='/signup' element={<Signup />} />
-            <Route path='/docs' element={<Docs />} />
+            <Route 
+              path='/docs' 
+              element={
+                <ProtectedRoute>
+                  <Docs />
+                </ProtectedRoute>
+              } 
+            />
             <Route path='/structures' element={<Structures />} />
             <Route 
               path="/account" 
@@ -62,9 +81,9 @@ function App() {
             <Route 
               path="/admin" 
               element={
-                <ProtectedRoute>
+                <AdminRoute>
                   <Admin />
-                </ProtectedRoute>
+                </AdminRoute>
               } 
             />
             <Route 
@@ -83,6 +102,7 @@ function App() {
                 </ProtectedRoute>
               } 
             />
+            <Route path="*" element={<NotFound />} />
           </Route>
         </Routes>
       </BrowserRouter>

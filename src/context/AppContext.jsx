@@ -18,7 +18,15 @@ const DEFAULT_THEME = {
 export const AppProvider = ({ children }) => {
   const [user, setUser] = useState(() => {
     const saved = localStorage.getItem("designer_user");
-    return saved ? JSON.parse(saved) : null;
+    if (saved) {
+      const parsed = JSON.parse(saved);
+      const emailLower = parsed.email?.toLowerCase();
+      if (emailLower === "guest@gmail.com" || emailLower === "guest@design.com") {
+        return null;
+      }
+      return parsed;
+    }
+    return null;
   });
 
   const [designConfig, setDesignConfig] = useState(() => {
@@ -73,7 +81,11 @@ export const AppProvider = ({ children }) => {
     const saved = localStorage.getItem("designer_registered_users");
     let users = [];
     if (saved) {
-      users = JSON.parse(saved);
+      users = JSON.parse(saved).filter(
+        (u) =>
+          u.email.toLowerCase() !== "guest@gmail.com" &&
+          u.email.toLowerCase() !== "guest@design.com"
+      );
     } else {
       // Pre-seed admin account
       users = [
@@ -448,14 +460,7 @@ export const AppProvider = ({ children }) => {
 
   const togglePremium = () => {
     setUser((prev) => {
-      if (!prev) {
-        return {
-          email: "guest@design.com",
-          name: "Guest",
-          isPremium: true,
-          role: "user",
-        };
-      }
+      if (!prev) return null;
       return {
         ...prev,
         isPremium: !prev.isPremium,
@@ -465,14 +470,7 @@ export const AppProvider = ({ children }) => {
 
   const toggleAdmin = () => {
     setUser((prev) => {
-      if (!prev) {
-        return {
-          email: "admin@design.com",
-          name: "Admin",
-          isPremium: true,
-          role: "admin",
-        };
-      }
+      if (!prev) return null;
       return {
         ...prev,
         isPremium: prev.role === "admin" ? prev.isPremium : true,

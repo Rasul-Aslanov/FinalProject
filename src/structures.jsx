@@ -1,4 +1,5 @@
 import React, { useState, useContext, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 import { AppContext } from "./context/AppContext";
 import Back from "./images/download.jpg";
 
@@ -505,7 +506,8 @@ const TRANSLATIONS = {
 };
 
 export default function Structures() {
-  const { user, togglePremium, designConfig, lang, setLang } = useContext(AppContext);
+  const { user, logoutUser, designConfig, lang, setLang } = useContext(AppContext);
+  const navigate = useNavigate();
   const [activeSection, setActiveSection] = useState("navbar"); // navbar, footer
   const [activeItemIndex, setActiveItemIndex] = useState(0); // index of active navbar/footer (0-9)
   const [activeTab, setActiveTab] = useState("preview"); // preview, code
@@ -1114,53 +1116,6 @@ export function CorporatePartnerBannerFooter() {
     >
 
       <div className="max-w-6xl mx-auto z-10 relative">
-        
-        {/* Top Control Bar: User Simulator & Language Selector */}
-        <div className="mb-10 p-5 rounded border flex flex-col md:flex-row items-center justify-between gap-6 bg-[var(--color-theme-surface)] border-[var(--color-theme-border)]">
-          
-          {/* Simulation status */}
-          <div className="flex items-center gap-4">
-            <div className={`p-2.5 rounded ${isPremium ? "bg-amber-500/10 border-amber-500/20 text-amber-500" : "bg-[var(--color-theme-primary)]/10 border border-[var(--color-theme-primary)]/20 text-[var(--color-theme-primary)]"} border`}>
-              {isPremium ? (
-                <svg className="w-5.5 h-5.5 animate-pulse" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138z" />
-                </svg>
-              ) : (
-                <svg className="w-5.5 h-5.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
-                </svg>
-              )}
-            </div>
-            <div className="text-left">
-              <div className="flex items-center gap-2">
-                <h4 className={`font-extrabold text-sm ${textTheme}`}>{t.simUser}</h4>
-                <span className={`text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full ${
-                  isPremium ? "bg-amber-500/20 text-amber-500 border border-amber-500/30" : "bg-[var(--color-theme-primary)]/20 text-[var(--color-theme-primary)] border border-[var(--color-theme-primary)]/30"
-                }`}>
-                  {isPremium ? t.premiumTier : t.freeTier}
-                </span>
-              </div>
-              <p className={`text-xs ${isLight ? "text-slate-500" : "text-slate-400"} mt-1`}>
-                {isPremium ? "Simulation active: Full copy access and no locks." : "Free preview active: premium components show 15% code."}
-              </p>
-            </div>
-          </div>
-
-          {/* Controls: Premium toggle */}
-          <div className="flex flex-wrap items-center gap-4">
-            <button
-              onClick={togglePremium}
-              className={`font-bold px-4 py-2.5 rounded text-xs uppercase tracking-wider transition-colors shrink-0 cursor-pointer ${
-                isPremium 
-                  ? "bg-slate-800 text-white hover:bg-slate-700 border border-slate-700" 
-                  : "bg-amber-500 hover:bg-amber-600 text-slate-955"
-              }`}
-            >
-              {isPremium ? t.simFree : t.simPremium}
-            </button>
-          </div>
-
-        </div>
 
         {/* Page Header info */}
         <div className="text-center mb-10">
@@ -1668,8 +1623,11 @@ export function CorporatePartnerBannerFooter() {
                               {t.lockSub}
                             </p>
                             <button
-                              onClick={togglePremium}
-                              className="px-4 py-2 bg-gradient-to-r from-cyan-500 to-blue-500 hover:from-cyan-600 hover:to-blue-600 text-slate-950 font-bold rounded-xl text-[10px] uppercase tracking-wider active:scale-95 transition-all shadow-lg shadow-cyan-500/10"
+                              onClick={() => {
+                                logoutUser();
+                                navigate("/login");
+                              }}
+                              className="px-4 py-2 bg-gradient-to-r from-cyan-500 to-blue-500 hover:from-cyan-600 hover:to-blue-600 text-slate-955 font-bold rounded-xl text-[10px] uppercase tracking-wider active:scale-95 transition-all shadow-lg shadow-cyan-500/10"
                             >
                               {t.upgradeBtn}
                             </button>

@@ -134,7 +134,7 @@ export default function CustomNavbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [langOpen, setLangOpen] = useState(false);
   const [profileMenuOpen, setProfileMenuOpen] = useState(false);
-  const { user, logoutUser, cart, favorites, designConfig, toggleTheme, lang, setLang, togglePremium } = useContext(AppContext);
+  const { user, logoutUser, cart, favorites, designConfig, toggleTheme, lang, setLang } = useContext(AppContext);
   const navigate = useNavigate();
   const location = useLocation();
 
@@ -288,12 +288,6 @@ export default function CustomNavbar() {
                       >
                         Account Settings
                       </Link>
-                      <button
-                        onClick={() => { togglePremium(); setProfileMenuOpen(false); }}
-                        className="w-full text-left py-1.5 hover:text-[var(--color-theme-primary)] cursor-pointer"
-                      >
-                        {user.isPremium ? "Simulate Free" : "Simulate Premium"}
-                      </button>
                       <button
                         onClick={() => { setProfileMenuOpen(false); handleLogout(); }}
                         className="w-full text-left py-1.5 text-red-500 hover:text-red-400 border-t border-[var(--color-theme-border)] mt-1 pt-1.5 cursor-pointer font-bold"

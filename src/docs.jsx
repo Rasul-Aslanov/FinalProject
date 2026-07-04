@@ -1,4 +1,5 @@
 import React, { useState, useContext } from "react";
+import { useNavigate } from "react-router-dom";
 import { AppContext } from "./context/AppContext";
 import { GLOBAL_TRANSLATIONS } from "./translations";
 import HeroImg from "./images/web_design_hero.png";
@@ -74,7 +75,8 @@ const hiddenCode = `      {/* 2. Full-Width Hero */}
 }`;
 
 export default function Docs() {
-  const { designConfig, lang, user, togglePremium } = useContext(AppContext);
+  const { designConfig, lang, user, logoutUser } = useContext(AppContext);
+  const navigate = useNavigate();
   const [activeTab, setActiveTab] = useState("preview");
   const [copied, setCopied] = useState(false);
 
@@ -101,40 +103,6 @@ export default function Docs() {
   return (
     <div className={containerClass}>
       <div className="max-w-6xl mx-auto space-y-8">
-        
-        {/* Dashboard Simulator & Banner */}
-        <div className="p-5 rounded border flex flex-col md:flex-row items-center justify-between gap-6 bg-[var(--color-theme-surface)] border-[var(--color-theme-border)]">
-          <div className="flex items-center gap-4 text-left">
-            <div className={`p-3 rounded ${isPremium ? "bg-amber-500/10 border-amber-500/20 text-amber-505" : "bg-[var(--color-theme-primary)]/10 border border-[var(--color-theme-primary)]/20 text-[var(--color-theme-primary)]"} border`}>
-              {isPremium ? "👑" : "🔒"}
-            </div>
-            <div>
-              <div className="flex items-center gap-2">
-                <h4 className={`font-bold text-sm ${textTheme}`}>Simulated User Account</h4>
-                <span className={`text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded ${
-                  isPremium ? "bg-amber-500/20 text-amber-500 border border-amber-500/30" : "bg-[var(--color-theme-primary)]/15 text-[var(--color-theme-primary)] border border-[var(--color-theme-primary)]/20"
-                }`}>
-                  {isPremium ? t.premiumUser : t.normalUser}
-                </span>
-              </div>
-              <p className={`text-[11px] ${isLight ? "text-slate-500" : "text-slate-400"} mt-0.5`}>
-                {isPremium 
-                  ? "You have full access to templates, layout code structures, and copy actions." 
-                  : "You are currently viewing a 15% code preview. Upgrade below or login with a premium account."}
-              </p>
-            </div>
-          </div>
-          <button
-            onClick={togglePremium}
-            className={`font-bold px-4 py-2.5 rounded text-xs uppercase tracking-wider transition-colors shrink-0 cursor-pointer ${
-              isPremium 
-                ? "bg-slate-800 text-white hover:bg-slate-700 border border-slate-700" 
-                : "bg-amber-500 hover:bg-amber-600 text-slate-950"
-            }`}
-          >
-            {isPremium ? "Simulate Free Tier" : t.unlockBtn}
-          </button>
-        </div>
 
         {/* Page Header */}
         <div className="text-center space-y-2">
@@ -315,8 +283,11 @@ export default function Docs() {
                               Upgrade your workspace dashboard subscription to unlock this premium ready-to-use boilerplate.
                             </p>
                             <button
-                              onClick={togglePremium}
-                              className="px-4 py-2.5 bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold rounded text-[10px] uppercase tracking-wider cursor-pointer"
+                              onClick={() => {
+                                logoutUser();
+                                navigate("/login");
+                              }}
+                              className="px-4 py-2.5 bg-amber-500 hover:bg-amber-600 text-slate-955 font-bold rounded text-[10px] uppercase tracking-wider cursor-pointer"
                             >
                               Get Instant Premium Access
                             </button>

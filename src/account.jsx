@@ -151,7 +151,7 @@ function OrdersSection({ user, isLight, cardClass, textTheme }) {
 }
 
 export default function Account() {
-  const { user, setUser, togglePremium, designConfig, lang } = useContext(AppContext);
+  const { user, setUser, designConfig, lang } = useContext(AppContext);
   const [name, setName] = useState(user?.name || "");
   const [photoPreview, setPhotoPreview] = useState(user?.avatar || "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80");
   
@@ -311,14 +311,6 @@ export default function Account() {
                 <p className="text-xs text-[var(--color-theme-text-muted)] max-w-sm mx-auto leading-relaxed">
                   {t.successDesc}
                 </p>
-                
-                {/* Simulated sandbox reset */}
-                <div className="pt-6 border-t border-[var(--color-theme-border)]">
-                  <span className="block text-[8px] uppercase text-[var(--color-theme-text-muted)] font-extrabold mb-2">{t.simulatedLabel}</span>
-                  <button onClick={togglePremium} className="px-4 py-2 bg-[var(--color-theme-bg)] text-[var(--color-theme-text-muted)] hover:text-[var(--color-theme-text)] border border-[var(--color-theme-border)] text-[9px] font-bold uppercase tracking-wider rounded transition-colors cursor-pointer">
-                    Demote to Free Account
-                  </button>
-                </div>
               </div>
             ) : (
               <form onSubmit={handlePurchase} className="space-y-5">

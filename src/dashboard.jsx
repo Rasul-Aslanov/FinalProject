@@ -218,7 +218,7 @@ function Dashboard() {
                         onClick={() => toggleFavorite(model)}
                         className={`p-2 rounded border transition-colors cursor-pointer ${
                           isFav 
-                            ? "border-red-500/35 text-red-505 bg-red-500/10" 
+                            ? "border-red-500/35 text-red-500 bg-red-500/10" 
                             : "border-[var(--color-theme-border)] text-[var(--color-theme-text-muted)] hover:text-red-500"
                         }`}
                       >
