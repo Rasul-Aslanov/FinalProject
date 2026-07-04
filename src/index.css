@@ -1,0 +1,124 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap");
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", sans-serif;
+  
+  --color-primary: var(--color-theme-primary);
+  --color-primary-hover: var(--color-theme-primary-hover);
+  --color-accent: #10b981;
+  
+  /* Map standard colors dynamically to the theme custom properties */
+  --color-dark-bg: var(--color-theme-bg);
+  --color-dark-surface: var(--color-theme-surface);
+  --color-dark-border: var(--color-theme-border);
+  
+  --color-light-bg: var(--color-theme-bg);
+  --color-light-surface: var(--color-theme-surface);
+  --color-light-border: var(--color-theme-border);
+
+  /* Subtle elegant radius — not too round, not too sharp */
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 8px;
+  --radius-xl: 10px;
+  --radius-2xl: 12px;
+  --radius-3xl: 14px;
+}
+
+/* ---------- base ---------- */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  /* All CSS variable changes animate smoothly */
+  transition:
+    background-color 0.5s cubic-bezier(0.4, 0, 0.2, 1),
+    color 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+html, body {
+  font-family: var(--font-sans);
+  background-color: var(--color-theme-bg) !important;
+  color: var(--color-theme-text) !important;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ---------- global smooth transition for ALL elements ---------- */
+div, section, article, nav, footer, header, aside, main,
+span, p, h1, h2, h3, h4, h5, h6, li, ul, ol,
+button, a, input, select, textarea, label,
+svg, path, rect, circle, table, tr, td, th {
+  transition:
+    background-color 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+    color 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+    border-color 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+    opacity 0.25s ease,
+    box-shadow 0.3s ease,
+    transform 0.25s cubic-bezier(0.4, 0, 0.2, 1),
+    fill 0.35s ease,
+    stroke 0.35s ease;
+}
+
+/* ---------- hover lift on interactive cards ---------- */
+a, button {
+  cursor: pointer;
+}
+
+/* ---------- gradient text utility ---------- */
+.bgg {
+  background: linear-gradient(
+    90deg,
+    var(--color-theme-primary) 0%,
+    var(--color-theme-primary-hover) 50%,
+    var(--color-theme-text) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+.bggg {
+  background: linear-gradient(
+    90deg,
+    var(--color-theme-primary) 0%,
+    var(--color-theme-text) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+/* ---------- page transitions ---------- */
+.page-enter {
+  opacity: 0;
+  transform: translateY(8px);
+}
+.page-enter-active {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+.page-exit {
+  opacity: 1;
+}
+.page-exit-active {
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+/* ---------- scrollbar ---------- */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--color-theme-border); border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: var(--color-theme-primary); }
+
+/* ---------- focus ring ---------- */
+*:focus-visible {
+  outline: 2px solid var(--color-theme-primary);
+  outline-offset: 2px;
+}
